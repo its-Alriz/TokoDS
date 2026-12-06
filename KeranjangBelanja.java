@@ -111,7 +111,6 @@ public class KeranjangBelanja {
 
         // 2. Kurangi stok dan susun ringkasan
         StringBuilder sb = new StringBuilder();
-        double totalBayar = 0;
         cur = head;
 
         while (cur != null) {
@@ -119,7 +118,6 @@ public class KeranjangBelanja {
             cur.produk.setStok(stokBaru);
 
             double subtotal = cur.produk.getHarga() * cur.qty;
-            totalBayar += subtotal;
 
             sb.append("- ")
               .append(cur.produk.getNama())
@@ -131,8 +129,6 @@ public class KeranjangBelanja {
 
             cur = cur.next;
         }
-
-        sb.append("Total: Rp").append(totalBayar);
 
         // 3. Kosongkan keranjang
         head = null;

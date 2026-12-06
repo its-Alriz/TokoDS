@@ -1,8 +1,7 @@
-// Dikerjakan: Anggota 3
 public class Transaksi {
     private int id;
     private double total;
-    private String ringkasan; // contoh: "Beras x2, Gula x1"
+    private String ringkasan; //cth: "2x Indomie, 1x es teh"
     private boolean diantar;
     private String tujuan;    // nama pelanggan jika diantar
 

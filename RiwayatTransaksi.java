@@ -1,27 +1,28 @@
 // Dikerjakan: Anggota 3 -> MATERI DOUBLY LINKED LIST (node buatan sendiri)
 public class RiwayatTransaksi {
 
-    private class TrxNode {
+    private class TransaksiNode {
         Transaksi data;
-        TrxNode next;
-        TrxNode prev;
+        TransaksiNode next;
+        TransaksiNode prev;
 
-        TrxNode(Transaksi data) {
+        TransaksiNode(Transaksi data) {
             this.data = data;
         }
     }
 
-    private TrxNode head;
-    private TrxNode tail;
+    private TransaksiNode head;
+    private TransaksiNode tail;
     private int jumlah = 0;
 
     public void tambahRiwayat(Transaksi t) {
         if (t == null) {
             return;
         }
-        TrxNode baru = new TrxNode(t);
+        TransaksiNode baru = new TransaksiNode(t);
 
         if (head == null) {
+            // list kosong, node baru menjadi head dan tail
             head = baru;
             tail = baru;
         } else {
@@ -32,37 +33,47 @@ public class RiwayatTransaksi {
         jumlah++;
     }
 
+     // menampilkan data dari depan ke belakang
     public void tampilMaju() {
         System.out.println("=== RIWAYAT TRANSAKSI (TERLAMA -> TERBARU) ===");
         if (head == null) {
             System.out.println("(Belum ada transaksi)");
             return;
         }
-        TrxNode curr = head;
-        int nomor = 1;
-        while (curr != null) {
-            System.out.println(nomor + ". " + curr.data);
-            curr = curr.next;
-            nomor++;
+        TransaksiNode cur = head;
+        while (cur != null) {
+            System.out.println(cur.data);
+            cur = cur.next;
         }
     }
 
+    // menampilkan data dari belakang ke depan
     public void tampilMundur() {
         System.out.println("=== RIWAYAT TRANSAKSI (TERBARU -> TERLAMA) ===");
         if (tail == null) {
             System.out.println("(Belum ada transaksi)");
             return;
         }
-        TrxNode curr = tail;
-        int nomor = 1;
-        while (curr != null) {
-            System.out.println(nomor + ". " + curr.data);
-            curr = curr.prev;
-            nomor++;
+        TransaksiNode cur = tail;
+        while (cur != null) {
+            System.out.println(cur.data);
+            cur = cur.prev;
         }
     }
 
-    public int getJumlah() {
+    // cari transaksi berdasarkan id
+    public Transaksi cariTransaksi(int id){
+        TransaksiNode cur = head;
+        while(cur != null){
+            if(cur.data.getId() == id){
+                return cur.data;
+            }
+            cur = cur.next;
+        }
+        return null; // tidak ditemukan
+    }
+
+    public int getJumlahTransaksi() {
         return jumlah;
     }
 }

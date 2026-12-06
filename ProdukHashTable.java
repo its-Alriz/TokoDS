@@ -63,7 +63,7 @@ public class ProdukHashTable {
     public void tampilTabel() {
         System.out.println("=== ISI PRODUK HASH TABLE (CHAINING) ===");
         for (int i = 0; i < ukuran; i++) {
-            System.out.print("Index [" + i + "]: ");
+            System.out.print("Bucket [" + i + "]: ");
             if (tabel[i].isEmpty()) {
                 System.out.println("(kosong)");
             } else {

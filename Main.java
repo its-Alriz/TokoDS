@@ -265,7 +265,7 @@ public class Main {
     }
 
     static void checkout() {
-        if (keranjang.kosong()) {
+        if (keranjang.isEmpty()) {
             System.out.println("Keranjang kosong.");
             return;
         }

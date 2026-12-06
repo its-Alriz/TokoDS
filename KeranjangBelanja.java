@@ -3,79 +3,84 @@ public class KeranjangBelanja {
 
     private class ItemNode {
         Produk produk;
-        int qty;
+        int jumlah;
         ItemNode next;
 
-        ItemNode(Produk produk, int qty) {
+        ItemNode(Produk produk, int jumlah) {
             this.produk = produk;
-            this.qty = qty;
+            this.jumlah = jumlah;
             this.next = null;
         }
     }
 
     private ItemNode head;
 
-    public void tambahItem(Produk p, int qty) {
-        if (p == null || qty <= 0) {
+    public void tambahItem(Produk p, int jumlah) {
+        if (p == null || jumlah <= 0) {
             return;
         }
 
         if (head == null) {
-            head = new ItemNode(p, qty);
+            head = new ItemNode(p, jumlah);
             return;
         }
 
         ItemNode cur = head;
-        ItemNode prev = null;
 
         while (cur != null) {
             if (cur.produk.getKode() == p.getKode()) {
-                cur.qty += qty;
+                cur.jumlah += jumlah;
                 return;
             }
-            prev = cur;
             cur = cur.next;
         }
-
-        prev.next = new ItemNode(p, qty);
+        //2. belum ada , buat node baru dan sambung di akhir list
+        ItemNode baru = new ItemNode(p, jumlah);
+        if(head == null){
+            head = baru; // keranjang masih kosong
+        } else {
+            ItemNode current = head;
+            while(current.next != null){
+                 current = current.next; // jalan sampai node terakhir
+                }
+            current.next = baru;    
+        }
     }
 
     public boolean hapusItem(int kode) {
         if (head == null) {
-            return false;
+            return false; // keranjang kosong
         }
-
+        //kasus 1: yang dihapus adalah node pertama (head)
         if (head.produk.getKode() == kode) {
             head = head.next;
             return true;
         }
 
-        ItemNode prev = head;
-        ItemNode cur = head.next;
+        ItemNode sebelum = head;
 
-        while (cur != null) {
-            if (cur.produk.getKode() == kode) {
-                prev.next = cur.next;
+        //kasus 2: yang dihapus ada di tengah / akhir
+        while (sebelum.next != null) {
+            if (sebelum.next.produk.getKode() == kode) {
+                sebelum.next = sebelum.next.next; // lewati node yang dihapus
                 return true;
             }
-            prev = cur;
-            cur = cur.next;
+            sebelum = sebelum.next;
         }
-
-        return false;
+        return false; // tidak ditemukan
     }
 
     public double hitungTotal() {
         double total = 0;
         ItemNode cur = head;
         while (cur != null) {
-            total += cur.produk.getHarga() * cur.qty;
+            total += cur.produk.getHarga() * cur.jumlah;
             cur = cur.next;
         }
         return total;
     }
 
-    public boolean kosong() {
+    public boolean isEmpty() {
         return head == null;
     }
 
@@ -86,53 +91,43 @@ public class KeranjangBelanja {
         }
         ItemNode cur = head;
         while (cur != null) {
-            System.out.println(cur.produk.getNama() + " x" + cur.qty
-                + " = Rp" + (cur.produk.getHarga() * cur.qty));
+            System.out.println(cur.produk.getNama() + " x" + cur.jumlah
+                + " = Rp" + (cur.produk.getHarga() * cur.jumlah));
             cur = cur.next;
         }
     }
 
     // Dipakai checkout: kurangi stok semua produk di keranjang, lalu kosongkan
+    //setelah itu kosongkan keranjang blnja
+    //return total belanja, setelah itu jika keranjang kosong,chekout tidak bisa dilakukan
     public String checkoutDanRingkas() {
-        if (head == null) {
+        if (isEmpty()) {
             return "Keranjang kosong, tidak ada item untuk di-checkout.";
         }
 
         // 1. Cek stok semua item dulu agar tidak setengah jalan jika ada yang kurang
         ItemNode cur = head;
         while (cur != null) {
-            if (cur.produk.getStok() < cur.qty) {
-                return "Checkout gagal: stok " + cur.produk.getNama()
-                    + " tidak cukup (tersisa " + cur.produk.getStok()
-                    + ", diminta " + cur.qty + ").";
+            if (cur.produk.getStok() < cur.jumlah) {
+                System.out.println("Stok " + cur.produk.getNama() + " tidak cukup(sisa " + cur.produk.getStok() + ", diminta " + cur.jumlah + ")");
+                return "";
             }
             cur = cur.next;
         }
 
         // 2. Kurangi stok dan susun ringkasan
-        StringBuilder sb = new StringBuilder();
+        String ringkasan = "";
         cur = head;
-
         while (cur != null) {
-            int stokBaru = cur.produk.getStok() - cur.qty;
-            cur.produk.setStok(stokBaru);
-
-            double subtotal = cur.produk.getHarga() * cur.qty;
-
-            sb.append("- ")
-              .append(cur.produk.getNama())
-              .append(" x")
-              .append(cur.qty)
-              .append(" = Rp")
-              .append(subtotal)
-              .append("\n");
-
+            cur.produk.setStok(cur.produk.getStok() - cur.jumlah);
+            if(!ringkasan.equals("")){
+            ringkasan = ringkasan + ", ";
+            }
+            ringkasan = ringkasan + cur.produk.getNama() + " x" + cur.jumlah;
             cur = cur.next;
         }
-
         // 3. Kosongkan keranjang
         head = null;
-
-        return sb.toString();
+        return ringkasan;
     }
 }

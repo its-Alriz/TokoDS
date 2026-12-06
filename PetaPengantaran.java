@@ -34,6 +34,46 @@ public class PetaPengantaran {
         return n;
     }
 
+    // Dijkstra: mencari jarak terpendek dari Toko (node 0)
+    public int jarakTerpendek(int tujuan) {
+        int[] jarak = new int[n];
+        boolean[] dikunjungi = new boolean[n];
+
+        for (int i = 0; i < n; i++) {
+            jarak[i] = Integer.MAX_VALUE;
+        }
+        jarak[0] = 0;
+
+        for (int langkah = 0; langkah < n - 1; langkah++) {
+            int sekarang = -1;
+            int jarakMinimum = Integer.MAX_VALUE;
+
+            for (int i = 0; i < n; i++) {
+                if (!dikunjungi[i] && jarak[i] < jarakMinimum) {
+                    jarakMinimum = jarak[i];
+                    sekarang = i;
+                }
+            }
+
+            if (sekarang == -1) {
+                break;
+            }
+            dikunjungi[sekarang] = true;
+
+            for (int i = 0; i < n; i++) {
+                if (!dikunjungi[i] && matrix[sekarang][i] != 0
+                        && jarak[sekarang] != Integer.MAX_VALUE) {
+                    int jarakBaru = jarak[sekarang] + matrix[sekarang][i];
+                    if (jarakBaru < jarak[i]) {
+                        jarak[i] = jarakBaru;
+                    }
+                }
+            }
+        }
+
+        return jarak[tujuan] == Integer.MAX_VALUE ? -1 : jarak[tujuan];
+    }
+
     // 1. MENAMPILKAN ADJACENCY MATRIX
     public void tampilMatrix() {
 

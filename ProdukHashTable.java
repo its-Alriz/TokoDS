@@ -1,7 +1,5 @@
 import java.util.LinkedList;
 
-// Dikerjakan: Anggota 4 -> MATERI HASH (buatan sendiri, TANPA HashMap)
-// Kunci = kode produk. Pilihan yang dipakai: SEPARATE CHAINING (LinkedList<Produk>[])
 public class ProdukHashTable {
     private int ukuran;
     private LinkedList<Produk>[] tabel;
@@ -29,7 +27,7 @@ public class ProdukHashTable {
         int idx = hash(p.getKode());
         LinkedList<Produk> bucket = tabel[idx];
 
-        // Jika kode sudah ada, update objek produknya
+
         for (int i = 0; i < bucket.size(); i++) {
             if (bucket.get(i).getKode() == p.getKode()) {
                 bucket.set(i, p);
@@ -37,7 +35,6 @@ public class ProdukHashTable {
             }
         }
 
-        // Jika belum ada, tambahkan ke chain di indeks tersebut
         bucket.add(p);
     }
 

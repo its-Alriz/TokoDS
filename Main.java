@@ -270,9 +270,11 @@ public class Main {
             return;
         }
 
-        double total = keranjang.hitungTotal();
+        double totalBelanja = keranjang.hitungTotal();
         boolean diantar = bacaPilihan("Antar ke rumah? (1=Ya, 0=Tidak): ", 0, 1) == 1;
         String tujuan = "";
+        int jarak = 0;
+        double ongkir = 0;
         if (diantar) {
             System.out.println("Pilih tujuan:");
             for (int i = 1; i < peta.getJumlahNode(); i++) {
@@ -280,6 +282,12 @@ public class Main {
             }
             int nodeTujuan = bacaPilihan("Nomor tujuan: ", 1, peta.getJumlahNode() - 1);
             tujuan = peta.getNama(nodeTujuan);
+            jarak = peta.jarakTerpendek(nodeTujuan);
+            if (jarak < 0) {
+                System.out.println("Tujuan tidak terhubung dengan toko.");
+                return;
+            }
+            ongkir = jarak * 7000;
         }
 
         String ringkasan = keranjang.checkoutDanRingkas();
@@ -287,7 +295,9 @@ public class Main {
             System.out.println("Checkout gagal. Periksa stok produk.");
             return;
         }
-        Transaksi transaksi = new Transaksi(idTransaksi++, total, ringkasan, diantar, tujuan);
+        Transaksi transaksi = new Transaksi(
+            idTransaksi++, totalBelanja, ringkasan, diantar, tujuan, jarak, ongkir
+        );
         riwayat.tambahRiwayat(transaksi);
         System.out.println("Checkout berhasil.");
         System.out.println(transaksi);

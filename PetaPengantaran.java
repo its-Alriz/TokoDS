@@ -146,6 +146,51 @@ public class PetaPengantaran {
         return nama.get(index);
     }
 
+    public int dijkstra(int awal, int tujuan) {
+        if (!validasiNode(awal) || !validasiNode(tujuan)) {
+            return -1;
+        }
+
+        int n = nama.size();
+        int[] jarak = new int[n];
+        boolean[] dikunjungi = new boolean[n];
+        for (int i = 0; i < n; i++) {
+            jarak[i] = Integer.MAX_VALUE;
+        }
+        jarak[awal] = 0;
+
+        for (int langkah = 0; langkah < n; langkah++) {
+            int sekarang = -1;
+            int jarakMinimum = Integer.MAX_VALUE;
+            for (int i = 0; i < n; i++) {
+                if (!dikunjungi[i] && jarak[i] < jarakMinimum) {
+                    sekarang = i;
+                    jarakMinimum = jarak[i];
+                }
+            }
+
+            if (sekarang == -1) {
+                break;
+            }
+            if (sekarang == tujuan) {
+                return jarak[sekarang];
+            }
+
+            dikunjungi[sekarang] = true;
+            for (int tetangga = 0; tetangga < n; tetangga++) {
+                int bobot = matrix[sekarang][tetangga];
+                if (!dikunjungi[tetangga] && bobot > 0) {
+                    long jarakBaru = (long) jarak[sekarang] + bobot;
+                    if (jarakBaru < jarak[tetangga]) {
+                        jarak[tetangga] = (int) jarakBaru;
+                    }
+                }
+            }
+        }
+
+        return -1;
+    }
+
     public void tampilLokasi() {
         System.out.println("\n=== DAFTAR LOKASI ===");
         for (int i = 0; i < nama.size(); i++) {

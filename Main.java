@@ -312,18 +312,93 @@ public class Main {
             System.out.println("3. DFS");
             System.out.println("4. Prim (jarak minimum)");
             System.out.println("5. Kruskal (jarak minimum)");
+            System.out.println("6. Kelola lokasi dan jalan");
             System.out.println("0. Kembali");
-            pilih = bacaPilihan("Pilih: ", 0, 5);
-            if (pilih == 1) peta.tampilMatrix();
-            else if (pilih == 2 || pilih == 3) {
-                for (int i = 0; i < peta.getJumlahNode(); i++) {
-                    System.out.println(i + ". " + peta.getNama(i));
+
+            pilih = bacaPilihan("Pilih: ", 0, 6);
+            if (pilih == 1) {
+                peta.tampilMatrix();
+            } else if (pilih == 2 || pilih == 3) {
+                peta.tampilLokasi();
+                int awal = bacaPilihan(
+                    "Node awal: ",
+                    0,
+                    peta.getJumlahNode() - 1
+                );
+                if (pilih == 2) {
+                    peta.bfs(awal);
+                } else {
+                    peta.dfs(awal);
                 }
-                int awal = bacaPilihan("Node awal: ", 0, peta.getJumlahNode() - 1);
-                if (pilih == 2) peta.bfs(awal);
-                else peta.dfs(awal);
-            } else if (pilih == 4) peta.prim();
-            else if (pilih == 5) peta.kruskal();
+            } else if (pilih == 4) {
+                peta.prim();
+            } else if (pilih == 5) {
+                peta.kruskal();
+            } else if (pilih == 6) {
+
+                int kelola;
+                do {
+                    System.out.println("\n--- KELOLA LOKASI DAN JALAN ---");
+                    System.out.println("1. Tambah lokasi");
+                    System.out.println("2. Hapus lokasi");
+                    System.out.println("3. Tambah jalan");
+                    System.out.println("4. Hapus jalan");
+                    System.out.println("5. Tampilkan daftar lokasi (adjency matrix)");
+                    System.out.println("0. Kembali");
+                    
+                    kelola = bacaPilihan("Pilih: ", 0, 5);
+                    if (kelola == 1) {
+                        System.out.println();
+                        System.out.print("Masukkan nama lokasi: ");
+                        String nama = scanner.nextLine();
+                        peta.tambahLokasi(nama);
+                    } else if (kelola == 2) {
+                        System.out.println();
+                        peta.tampilLokasi();
+                        int index = bacaPilihan(
+                            "Pilih nomor lokasi yang ingin dihapus: ",
+                            0,
+                            peta.getJumlahNode() - 1
+                        );
+                        peta.hapusLokasi(index);
+                    } else if (kelola == 3) {
+                        System.out.println();
+                        peta.tampilLokasi();
+                        int asal = bacaPilihan(
+                            "Pilih lokasi asal: ",
+                            0,
+                            peta.getJumlahNode() - 1
+                        );
+                        int tujuan = bacaPilihan(
+                            "Pilih lokasi tujuan: ",
+                            0,
+                            peta.getJumlahNode() - 1
+                        );
+                        int jarak = bacaPilihan(
+                            "Masukkan jarak (km): ",
+                            1,
+                            100000
+                        );
+                        peta.tambahJalan(asal, tujuan, jarak);
+                    } else if (kelola == 4) {
+                        System.out.println();
+                        peta.tampilLokasi();
+                        int asal = bacaPilihan(
+                            "Pilih lokasi asal: ",
+                            0,
+                            peta.getJumlahNode() - 1
+                        );
+                        int tujuan = bacaPilihan(
+                            "Pilih lokasi tujuan: ",
+                            0,
+                            peta.getJumlahNode() - 1
+                        );
+                        peta.hapusJalan(asal, tujuan);
+                    } else if (kelola == 5) {
+                        peta.tampilMatrix();
+                    }
+                } while (kelola != 0);
+            }
         } while (pilih != 0);
     }
 }

@@ -282,7 +282,7 @@ public class Main {
             }
             int nodeTujuan = bacaPilihan("Nomor tujuan: ", 1, peta.getJumlahNode() - 1);
             tujuan = peta.getNama(nodeTujuan);
-            jarak = peta.jarakTerpendek(nodeTujuan);
+            jarak = peta.dijkstra(0, nodeTujuan);
             if (jarak < 0) {
                 System.out.println("Tujuan tidak terhubung dengan toko.");
                 return;
@@ -349,8 +349,7 @@ public class Main {
                     kelola = bacaPilihan("Pilih: ", 0, 5);
                     if (kelola == 1) {
                         System.out.println();
-                        System.out.print("Masukkan nama lokasi: ");
-                        String nama = scanner.nextLine();
+                        String nama = bacaTeks("Masukkan nama lokasi: ");
                         peta.tambahLokasi(nama);
                     } else if (kelola == 2) {
                         System.out.println();
